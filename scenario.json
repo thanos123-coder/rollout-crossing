@@ -1,0 +1,37 @@
+{
+  "title": "API gains backward compatibility",
+  "note": "Allow API 2 to run with web 1. The plan upgrades API directly and then web in two steps, skipping the bridge.",
+  "input": {
+    "services": [
+      {
+        "id": "api",
+        "versions": "1,bridge,2"
+      },
+      {
+        "id": "web",
+        "versions": "1,2"
+      }
+    ],
+    "blocked": [
+      {
+        "left": "api",
+        "a": "1",
+        "right": "web",
+        "b": "2"
+      }
+    ]
+  },
+  "table": "steps",
+  "expected": [
+    {
+      "service": "api",
+      "from": "1",
+      "to": "2"
+    },
+    {
+      "service": "web",
+      "from": "1",
+      "to": "2"
+    }
+  ]
+}

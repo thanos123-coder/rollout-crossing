@@ -1,0 +1,33 @@
+{
+  "name": "Rollout Crossing",
+  "slug": "rollout-crossing",
+  "job": "Find a safe order through mixed service versions, including temporary intermediate releases.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A team needs to upgrade two services that reject each other’s new version when upgraded directly. An intermediate compatibility release may bridge the gap.",
+  "tables": {
+    "services": "id is unique, versions lists allowed versions in comma-separated order from current to target.",
+    "blocked": "left and right name services, a and b are their forbidden simultaneous versions respectively."
+  },
+  "method": "Start with each first version. Explore forward moves of one service at a time, including jumps over intermediates. Exclude forbidden states. Search breadth first with a state cap and retain predecessor links and blocked transitions.",
+  "handoff": "Review the shortest change sequence with release owners and check the conflict witnesses. Add an intermediate version and compare reachability before scheduling a deploy.",
+  "limits": "Unlisted pairs are assumed compatible. Mixed replicas inside a service and rollback are outside this model. Validate actual transitions independently.",
+  "checks": "A direct conflict forces a bridge when one exists. A forbidden initial state is reported. An impossible goal has no route.",
+  "pilot": "Replay a past staged upgrade and compare the number of avoidable version changes and known incompatibilities caught.",
+  "review": {
+    "change": "Added numbered alternate steps for each bridge that can be bypassed and made the search independent of version label length in its visited keys.",
+    "guide": "In alternateSteps, filter on omittingService and omitted, then follow step in order. Each row preserves the exact service, previous version and target version, even when a name contains an arrow.",
+    "test": "Bypassing a bridge through green → trial on API → edge returns three steps with the exact first transition. Ten services with 9,000-character labels still finish in ten steps.",
+    "limit": "Alternatives test one missing bridge at a time. Search budgets can leave a bridge unverified, and exceptionally long route details stop with an error."
+  },
+  "upgrade": {
+    "table": "bridgeReview",
+    "title": "Test whether a bridge is indispensable",
+    "guide": "Each trial withholds a selected intermediate version. Inspect the alternate route and extra steps. An empty table means the selected route has no intermediate versions to test or the baseline is blocked.",
+    "example": "The sample cannot advance without api bridge. Adding a second compatible intermediate makes a three-step alternative possible.",
+    "change": "Added shortest-route checks that isolate the impact of losing each bridge release.",
+    "limit": "Only supplied pair exclusions and forward moves are modeled. Shared trial limits yield an explicit unverified result."
+  },
+  "tip": "List each version once, from current to target. Intermediate releases can be skipped when the compatibility rules allow a direct upgrade."
+}

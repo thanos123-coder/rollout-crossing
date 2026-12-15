@@ -1,0 +1,26 @@
+{
+  "services": [
+    {
+      "id": "api",
+      "versions": "1,bridge,2"
+    },
+    {
+      "id": "web",
+      "versions": "1,2"
+    }
+  ],
+  "blocked": [
+    {
+      "left": "api",
+      "a": "2",
+      "right": "web",
+      "b": "1"
+    },
+    {
+      "left": "api",
+      "a": "1",
+      "right": "web",
+      "b": "2"
+    }
+  ]
+}
